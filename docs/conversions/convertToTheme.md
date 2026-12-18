@@ -79,10 +79,6 @@ Select the image to see the three results at full size.
 With `ColorCorrectionBackend: nn` in your [config](../configYML.md), theme conversion defaults to `palette`. Use `-m shading` to override it.
 :::
 
-## Soft Edges & Smooth Gradients (Improvement) {#soft-edges--smooth-gradients-fix}
-
-Partially transparent pixels around icons keep their transparency, so edges stay soft. Smooth gradients also show less banding. In the test gradient, the conversion retained about 2.5× as many distinct colors.
-
 ## Color correction backend
 
 ![improvements](./img/convertImp-min.png)

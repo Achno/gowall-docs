@@ -130,7 +130,7 @@ You can still use the previous encoder with `-m lossyjpeg` or `-m lossyjpg`.
 ## Small fixes
 
 - Gowall loads a [JSON theme](/more_Image_processing/extractColorPalette#save-the-colors-as-a-theme-----json-new) once per batch. This fixes a race that could occur when multiple workers loaded the same theme.
-- [Theme conversion](/conversions/convertToTheme#soft-edges--smooth-gradients-fix) preserves translucent edges and reduces banding in gradients.
+- [Theme conversion](/conversions/convertToTheme) preserves translucent edges and reduces banding in gradients.
 
 ## Try it
 

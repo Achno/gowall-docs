@@ -2,11 +2,65 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://Achno.github.io/gowall-docs/blog</id>
     <title>Gowall Docs Blog</title>
-    <updated>2025-05-14T00:00:00.000Z</updated>
+    <updated>2026-12-18T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://Achno.github.io/gowall-docs/blog"/>
     <subtitle>Gowall Docs Blog</subtitle>
     <icon>https://Achno.github.io/gowall-docs/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[gowall got a lot faster]]></title>
+        <id>https://Achno.github.io/gowall-docs/blog/gowall-performance</id>
+        <link href="https://Achno.github.io/gowall-docs/blog/gowall-performance"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Benchmarks for faster PNG encoding, GIF creation, gradients and batch image processing in gowall.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorWithStickyNavbar_LWe7" id="tldr">TL;DR<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#tldr" class="hash-link" aria-label="Direct link to TL;DR" title="Direct link to TL;DR">​</a></h2>
+<table><thead><tr><th>Command</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td><code>convert -t</code></td><td>1301 ms</td><td>542 ms (2.4×)</td></tr><tr><td><code>convert -r</code></td><td>2585 ms</td><td>562 ms (4.6×)</td></tr><tr><td><code>invert</code></td><td>1253 ms</td><td>543 ms (2.3×)</td></tr><tr><td><code>pixelate</code></td><td>899 ms</td><td>485 ms (1.9×)</td></tr><tr><td><code>effects flip</code></td><td>1505 ms</td><td>556 ms (2.7×)</td></tr><tr><td><code>effects mirror</code></td><td>1558 ms</td><td>539 ms (2.9×)</td></tr><tr><td><code>effects grayscale</code></td><td>938 ms</td><td>472 ms (2.0×)</td></tr><tr><td><code>effects br</code></td><td>1775 ms</td><td>546 ms (3.3×)</td></tr><tr><td><code>effects tilt</code></td><td>4136 ms</td><td>685 ms (6.0×)</td></tr><tr><td><code>draw border</code></td><td>1249 ms</td><td>544 ms (2.3×)</td></tr><tr><td><code>draw round</code></td><td>1443 ms</td><td>607 ms (2.4×)</td></tr><tr><td><code>draw grid</code></td><td>1236 ms</td><td>562 ms (2.2×)</td></tr><tr><td><code>resize</code></td><td>745 ms</td><td>511 ms (1.5×)</td></tr><tr><td><code>stack</code> (3 jpgs)</td><td>1134 ms</td><td>348 ms (3.3×)</td></tr><tr><td><code>gif</code> from 12 photos</td><td>9737 ms</td><td>790 ms (12.3×)</td></tr><tr><td><code>color gradient</code> 4K</td><td>2134 ms</td><td>78 ms (27.3×)</td></tr></tbody></table>
+<p>All times are for the whole command (load + process + save) on a <code>3584×2048</code> image. The <code>gif</code> and <code>gradient</code> rows use other inputs, see below.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1-stop-asking-for-1-pixel-at-a-time">1. Stop asking for 1 pixel at a time<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#1-stop-asking-for-1-pixel-at-a-time" class="hash-link" aria-label="Direct link to 1. Stop asking for 1 pixel at a time" title="Direct link to 1. Stop asking for 1 pixel at a time">​</a></h2>
+<table><thead><tr><th>Effect</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>flip</td><td>264 ms, 7.3M allocs</td><td>7 ms, 41 allocs</td></tr><tr><td>mirror</td><td>261 ms, 7.3M allocs</td><td>6 ms, 36 allocs</td></tr><tr><td>grayscale</td><td>198 ms, 7.3M allocs</td><td>5 ms, 36 allocs</td></tr><tr><td>brightness</td><td>438 ms, 14.7M allocs</td><td>7 ms, 37 allocs</td></tr><tr><td>tilt</td><td>3524 ms, 108M allocs</td><td>254 ms, 1.5K allocs</td></tr></tbody></table>
+<p>The same for the other commands:</p>
+<table><thead><tr><th>Step</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>replace</td><td>1303 ms, 10.9M allocs</td><td>28 ms, 41 allocs (46×)</td></tr><tr><td>nearest neighbour</td><td>1633 ms, 7.3M allocs</td><td>76 ms, 39 allocs (22×)</td></tr><tr><td>pixelate</td><td>319 ms, 7.5M allocs</td><td>12 ms, 80 allocs (26×)</td></tr><tr><td>extract</td><td>219 ms, 7.3M allocs</td><td>4.4 ms, 93 allocs (50×)</td></tr></tbody></table>
+<p>And <code>gowall color gradient</code>, which now also builds its color map only 1 time:</p>
+<table><thead><tr><th>Gradient</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>1920×1080, rgb</td><td>586 ms</td><td>36 ms (16.2×)</td></tr><tr><td>3840×2160, rgb</td><td>2134 ms</td><td>78 ms (27.3×)</td></tr><tr><td>3840×2160, hcl</td><td>7150 ms</td><td>544 ms (13.2×)</td></tr><tr><td>3840×2160, luvlch</td><td>6559 ms</td><td>455 ms (14.4×)</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2-save-pngs-74-faster-with-fastpng">2. Save PNGs 7.4× faster with fastpng<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#2-save-pngs-74-faster-with-fastpng" class="hash-link" aria-label="Direct link to 2. Save PNGs 7.4× faster with fastpng" title="Direct link to 2. Save PNGs 7.4× faster with fastpng">​</a></h2>
+<p><code>fastpng</code> is now the default for every PNG gowall writes. It also makes image previews in <code>kitty</code> faster.</p>
+<table><thead><tr><th>Command</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>save 1 4K image</td><td>906 ms</td><td>122 ms (7.4×)</td></tr><tr><td><code>invert</code></td><td>1271 ms</td><td>554 ms (2.3×)</td></tr><tr><td><code>effects flip</code></td><td>1270 ms</td><td>554 ms (2.3×)</td></tr><tr><td><code>convert -t</code></td><td>1118 ms</td><td>544 ms (2.1×)</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="gif">3. GIFs<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#gif" class="hash-link" aria-label="Direct link to 3. GIFs" title="Direct link to 3. GIFs">​</a></h2>
+<ul>
+<li><a href="https://achno.github.io/gowall-docs/more_Image_processing/gif">GIF frames</a> now follow the order you pass to <code>--batch</code>.</li>
+</ul>
+<table><thead><tr><th>Command</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td><code>gif</code> from 12 photos</td><td>9737 ms</td><td>790 ms (12.3×)</td></tr><tr><td><code>ascii</code> on a 101 frame gif</td><td>4607 ms</td><td>3526 ms (1.3×)</td></tr><tr><td><code>ascii</code> on a 120 frame gif</td><td>2563 ms</td><td>1825 ms (1.4×)</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4-kmeans-background-removal">4. kmeans background removal<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#4-kmeans-background-removal" class="hash-link" aria-label="Direct link to 4. kmeans background removal" title="Direct link to 4. kmeans background removal">​</a></h2>
+<table><thead><tr><th>Image</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>2200×1760 JPEG</td><td>2372 ms</td><td>471 ms (5.0×)</td></tr><tr><td>3584×2048 PNG</td><td>6407 ms</td><td>1065 ms (6.0×)</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="batch-memory">5. Half the memory with <code>--dir</code> / <code>--batch</code><a href="https://achno.github.io/gowall-docs/blog/gowall-performance#batch-memory" class="hash-link" aria-label="Direct link to batch-memory" title="Direct link to batch-memory">​</a></h2>
+<p>Before, gowall loaded <strong>all</strong> images at the same time. 50 wallpapers = 50 images in memory. With many big images, gowall could run out of memory and crash.</p>
+<p>Now gowall works on at most <strong>1 image per CPU core</strong> at a time.</p>
+<table><thead><tr><th>Command</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td><code>invert --dir</code>, 48 × 3584×2048 PNG</td><td>6.5–9.2 s, 3.6–3.8 GB peak</td><td>6.0 s, 1.8–1.9 GB peak</td></tr><tr><td><code>convert --dir</code>, 12 JPEGs</td><td>441 ms</td><td>444 ms (no change)</td></tr></tbody></table>
+<p>Same speed (or faster), half the memory.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="background-removal">6. AI models (background removal)<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#background-removal" class="hash-link" aria-label="Direct link to 6. AI models (background removal)" title="Direct link to 6. AI models (background removal)">​</a></h2>
+<ul>
+<li>The models now start about <strong>40% faster</strong>. Gowall loaded the model 2 times. Now 1 time.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="jpegli">7. Smaller JPEGs with jpegli<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#jpegli" class="hash-link" aria-label="Direct link to 7. Smaller JPEGs with jpegli" title="Direct link to 7. Smaller JPEGs with jpegli">​</a></h2>
+<p><a href="https://achno.github.io/gowall-docs/compression"><code>gowall compress</code></a> now uses <code>jpegli</code> by default for <code>.jpeg</code> and <code>.jpg</code>. Here’s how both encoders handled the same 7.07 MB JPEG (13973×7208) at quality 70.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">gowall compress img.jpeg </span><span class="token parameter variable" style="color:#36acaa">-q</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">70</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">--output</span><span class="token plain"> jpegli.jpeg</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">gowall compress img.jpeg </span><span class="token parameter variable" style="color:#36acaa">-q</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">70</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-m</span><span class="token plain"> lossyjpeg </span><span class="token parameter variable" style="color:#36acaa">--output</span><span class="token plain"> old.jpeg</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<table><thead><tr><th>Encoder</th><th>File size</th><th>Size reduction</th></tr></thead><tbody><tr><td><code>lossyjpeg</code></td><td>6.93 MB</td><td>2.0%</td></tr><tr><td><code>jpegli</code></td><td>4.36 MB</td><td><strong>38.3%</strong></td></tr></tbody></table>
+<p>You can still use the previous encoder with <code>-m lossyjpeg</code> or <code>-m lossyjpg</code>.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="small-fixes">Small fixes<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#small-fixes" class="hash-link" aria-label="Direct link to Small fixes" title="Direct link to Small fixes">​</a></h2>
+<ul>
+<li>Gowall loads a <a href="https://achno.github.io/gowall-docs/more_Image_processing/extractColorPalette#save-the-colors-as-a-theme-----json-new">JSON theme</a> once per batch. This fixes a race that could occur when multiple workers loaded the same theme.</li>
+<li><a href="https://achno.github.io/gowall-docs/conversions/convertToTheme">Theme conversion</a> preserves translucent edges and reduces banding in gradients.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="try-it">Try it<a href="https://achno.github.io/gowall-docs/blog/gowall-performance#try-it" class="hash-link" aria-label="Direct link to Try it" title="Direct link to Try it">​</a></h2>
+<p>Update gowall and run your usual commands. You do not have to change anything.</p>]]></content>
+        <author>
+            <name>Achno</name>
+            <uri>https://github.com/Achno</uri>
+        </author>
+        <category label="go" term="go"/>
+        <category label="performance" term="performance"/>
+        <category label="image-processing" term="image-processing"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Fedora COPR & gowall]]></title>
         <id>https://Achno.github.io/gowall-docs/blog/Fedora-COPR-gowall</id>
@@ -14,7 +68,7 @@
         <updated>2025-05-14T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[The best guide on Fedora COPR]]></summary>
         <content type="html"><![CDATA[<p>The best guide where i hold your hand from 0-100 to get your project on Fedora COPR.
-Work within docker and learn how <a href="https://achno.github.io/gowall-docs/docs/intro">gowall</a> was put on Fedora COPR.</p>
+Work within docker and learn how <a href="https://achno.github.io/gowall-docs/">gowall</a> was put on Fedora COPR.</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="before-we-start">Before we start<a href="https://achno.github.io/gowall-docs/blog/Fedora-COPR-gowall#before-we-start" class="hash-link" aria-label="Direct link to Before we start" title="Direct link to Before we start">​</a></h2>
 <hr>
 <p>I) When i was trying to put my project on Fedora COPR, i struggled quite a bit because the documentation was, well... nonexistent .</p>

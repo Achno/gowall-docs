@@ -1,4 +1,4 @@
-# Stack images into a grid (New)
+# Stack images into a grid
 
 Stack images in any way you want, seperate them with a border of your color and pixel size.
 

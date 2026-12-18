@@ -15,7 +15,7 @@ hide_table_of_contents: false
 ---
 
 The best guide where i hold your hand from 0-100 to get your project on Fedora COPR.
-Work within docker and learn how [gowall](../docs/intro) was put on Fedora COPR.
+Work within docker and learn how [gowall](/) was put on Fedora COPR.
 
 <!-- truncate -->
 

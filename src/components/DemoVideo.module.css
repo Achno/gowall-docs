@@ -1,0 +1,152 @@
+.player {
+  --accent: #55dfbd;
+  margin: 0 0 var(--ifm-leading);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #14171f;
+  color: #fff;
+  box-shadow: 0 2px 5px #0001, 0 10px 24px #0002;
+}
+
+.screen {
+  position: relative;
+}
+
+.screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  background: #000;
+}
+
+.player:fullscreen .screen {
+  flex: 1;
+  min-height: 0;
+}
+
+.player:fullscreen video {
+  height: 100%;
+  object-fit: contain;
+}
+
+.player button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: background 160ms, color 160ms;
+}
+
+.player svg {
+  width: 19px;
+  height: 19px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay span {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 8vw, 68px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffff59;
+  background: #101623cf;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px #0003;
+  transition: opacity 180ms, transform 180ms, background 180ms;
+}
+
+.overlay svg {
+  width: 44%;
+  height: 44%;
+}
+
+.overlay:hover span {
+  background: #141b27ed;
+  transform: scale(1.06);
+  color: var(--accent);
+}
+
+.hidden {
+  opacity: 0;
+  transform: scale(.85);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px;
+  font-size: .81rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.controls button:hover {
+  background: #ffffff14;
+  color: var(--accent);
+}
+
+.total {
+  color: #b6becb;
+}
+
+.controls input {
+  --progress: 0%;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 36px;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--accent) var(--progress), #464d59 var(--progress)) center / 100% 4px no-repeat;
+}
+
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.controls input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+}
+
+.player :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player button, .overlay span {
+    transition: none;
+  }
+}

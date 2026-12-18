@@ -31,6 +31,8 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: ['./plugins/localSearch.js'],
+
   presets: [
     [
       'classic',
@@ -89,7 +91,7 @@ const config = {
             items: [
               {
                 label: 'Overview of Features',
-                to: '/docs/intro',
+                to: '/',
               },
             ],
           },
@@ -124,8 +126,8 @@ const config = {
         additionalLanguages: ['bash'],
       },
       announcementBar: {
-        id: 'release',
-        content: '🎉 Gowall v0.2.4 is out! New Features include : Color theory, SOTA img background removal, and more!',
+        id: 'release-0-2-5',
+        content: '🎉 <a href="/gowall-docs/#gowalls-features-explained-quickly">Gowall v0.2.5 is out!</a> Insane performance improvements, new theme conversion changes, CUDA support for background removal, and more!',
         backgroundColor: '#242526',
         textColor: '#ffffff',
       },

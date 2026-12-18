@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Image Compression
+# Image Compression (Improvement)
 
 Image compression reduces the size of images  by reducing the amount of data required to represent the image while visually staying the same. Gowall  <u>supports `png`, `jpeg`, `jpg`, `webp` , `avif` compression</u>.
 
@@ -34,11 +34,11 @@ gowall compress --dir ~/Pictures/Pictures/Mydir --output ~/Newdir
 The `-m` flag is used to specify the method for an image format. You can view the available methods with : 
 
 ```bash
-gowall compress 
+gowall compress --help
 
 ...
 
--m, --method Available methods: pngquant, losslesspng, lossyjpeg, lossyjpg, lossywebp, lossyavif <---
+-m, --method Available methods: pngquant, losslesspng, jpegli, lossyjpeg, lossyjpg, lossywebp, lossyavif <---
 
 ```
 
@@ -49,7 +49,7 @@ the default lets switch to the second method for our example to showcase the `-m
 gowall compress ~/Pictures/img.png -m losslesspng
 ```
 
-➤ **Quality**
+### Quality
 
 The `-q` flag is used to specify the quality of the image. The quality is an integer from `0-100`.
 (Default is `80`).  
@@ -60,7 +60,7 @@ You can always play around and see how much you can compress the image while you
 gowall compress ~/Pictures/img.png -q 80
 ```
 
-➤ **Speed**
+### Speed
 
 The `-s` speed flag is only used to change the speed for the `pngquant` compression method. (default is `4`).
 

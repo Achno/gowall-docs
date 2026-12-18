@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Extract color palette of an Image
+# Extract a Color Palette (Improvement)
 
 So you want to know the dominant colors of an image? extract them with : 
 
@@ -37,5 +37,39 @@ gowall extract --batch img1.png,img2.png -c 6
 ### ➤  `Directory conversion`
 
 ```bash
-gowall extract --batch img1.png,img2.png -c 6
+gowall extract --dir ~/Pictures/walls -c 6
 ```
+
+## Save the Colors as a Theme - `--json` (New) {#save-the-colors-as-a-theme-----json-new}
+
+Save a palette with `--json`, then pass the file to [`gowall convert --theme`](../conversions/convertToTheme.md#modes---keep-the-shading-new).
+
+```bash
+gowall extract wall.png -c 5 --json --output ~/themes/wall.json
+gowall extract wall.png -c 5 --json --output -            # prints the json to the terminal (stdout)
+gowall extract --batch a.png,b.png --json --output ~/themes
+gowall extract --dir ~/walls --json --output ~/themes
+
+gowall convert other.png --theme ~/themes/wall.json
+```
+
+```bash
+$ gowall extract catppuccin.png -c 5 --json
+::: Colors saved in ~/Pictures/gowall/catppuccin.json :::
+
+{
+    "name": "catppuccin",
+    "colors": [
+        "#0F0F17",
+        "#242032",
+        "#67445A",
+        "#785E86",
+        "#E18FA3"
+    ]
+}
+```
+
+- With `--batch`/`--dir` each image gets its own file, named after the image (`a.json`, `b.json`).
+- Without `--json` nothing changes, gowall prints the hex codes.
+
+Use `--output -` for one image at a time. For `--dir` or `--batch`, choose an output folder instead.

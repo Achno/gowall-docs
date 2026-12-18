@@ -1,8 +1,8 @@
 # Daily Wallpapers
 
-View wallpapers that are voted by the community and reset daily.
+Get the top wallpaper of the day from [wallhaven](https://wallhaven.cc). It changes every day.
 
    ```bash
    gowall -w
    ```
-You can see an example [here](https://freeimage.host/i/2aBolP1)
+<!-- IMAGE: gowall -w result -->

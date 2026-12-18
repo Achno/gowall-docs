@@ -1,5 +1,5 @@
 
-# Replace a specific color in an Image (Improved)
+# Replace a specific color in an Image
 
 As the title suggests you can use a color picker to select a color in an image and replace it with something else.
 Maybe the image is just fine and you want to change the background which consists of a single color.
@@ -11,12 +11,12 @@ gowall convert ~/Pictures/bird.png -r "#313244,#1D1C2D" --output ~/NewFolder/bir
 ```
 The above replaces the `#313244` color in the image with `#1D1C2D`
 After converting an image to my favorite theme i dont like the background color being so bright.Lets fix that 🔨
-Make sure to check out the [threshold option](./replaceColor.md/#threshold) too 
+See the [threshold option](#threshold) to include similar colors.
 
 
 ![replace color example](./img/replaceColor.png)
 
-## New Algorithm 
+## Color replacement example
 ![replace color 2](./img/replace-clr(1).png)
 
 ## Threshold

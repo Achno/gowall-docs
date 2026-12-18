@@ -1,32 +1,29 @@
-# Create a Gif from Images
+# Create a GIF from Images (Improvement)
 
-➤ Creates a gif from images. You specify all the path to the images you want to create a gif for with `,` as the seperator. 
-If you dont specify any flags the defaults are set so it loops forever and it has a 2 second delay between frames.
-
-Support for previewing gifs in the kitty terminal has been enabled as of `v0.2.4`.
+List the files in playback order, separated by commas without spaces. Gowall now keeps that order even when frames finish processing out of order. Use `--dir` for a folder of images.
 
 ```bash
-gowall gif --batch ~/Pictures/NOBORDER.png,~/Pictures/girl.png 
-gowall gif --batch ~/Pictures/NOBORDER.png,~/Pictures/girl.png --output ~/Pictures/gowall/gifs/name.gif
+gowall gif --batch first.png,second.png,third.png --output animation.gif
 ```
-:::note 
-Do not leave any spaces between the path to the images.The `--batch` flag is necessary 
-:::
+
+By default, the GIF loops forever and displays each frame for two seconds. Creating a GIF from 12 photos took 790 ms in the [performance benchmark](/blog/gowall-performance#gif), down from 9737 ms.
+
+Kitty previews now reuse a single image ID so animations keep playing without filling Kitty’s image cache. To convert an existing GIF to animated text, see [ASCII](../conversions/ascii.md).
 
 ![gif](./img/gif.png)
 
 
 ### Delay between Frames
 
-To change the delay between the frames you can use the `-d` flag followed by an integer. 100 is 1 second.
+Set the delay in hundredths of a second with `-d`. For example, `-d 100` displays each frame for one second.
 
 ```bash
-gowall gif -b ~/Pictures/NOBORDER.png,~/Pictures/girl.png -d 100
+gowall gif --batch first.png,second.png -d 100
 ```
 
 ### Loops of the frames
 
-The `l` flag is used to specify the number of loops to show the frames of the gif.
+The `-l` flag is used to specify the number of loops to show the frames of the gif.
 
 1. `l=0` If you want the frames of your gif to show forever (default). 
 2. `l=-1` If you only want to show the frames of your gif only once.
@@ -34,7 +31,7 @@ The `l` flag is used to specify the number of loops to show the frames of the gi
 
 
 ```bash
-gowall gif -b ~/Pictures/NOBORDER.png,~/Pictures/girl.png -l -1
+gowall gif --batch first.png,second.png -l -1
 ```
 
 ### Disable Automatic resize of the Images
@@ -53,5 +50,5 @@ so remove that `-r 0`.
 
 ```bash
 gowall gif --dir ~/Pictures/Dir
-gowall gif --dir ~/Pictures/Dir --ouput ~/Pictures/gowall/gifs/name.gif
+gowall gif --dir ~/Pictures/Dir --output ~/Pictures/gowall/gifs/name.gif
 ```

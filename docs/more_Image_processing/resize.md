@@ -1,4 +1,4 @@
-# Resize an Image (New)
+# Resize an Image
 
 Well do i really have to explain this? Nah.
 

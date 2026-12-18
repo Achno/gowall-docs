@@ -56,18 +56,15 @@ Follow the instructions on [freshports](https://www.freshports.org/graphics/gowa
 
 Props to `nxjoseph` for handling FreeBSD :)
 
-### Void Linux - XBPS-SRC (Maintainer : elbachir-one stuck on `v0.2.1`) 
+### Void Linux
 
-Assuming you have [void-packages](https://github.com/void-linux/void-packages)
+Install gowall from the official Void Linux repositories.
 
 ```bash
-git clone https://github.com/elbachir-one/void-templates
-cd void-templates/ && cp -r gowall/ void-packages/srcpkgs/
-cd void-packages/
-./xbps-src pkg gowall
-sudo xbps-install -R hostdir/binpkgs gowall
+sudo xbps-install -S gowall
 ```
 
+Thanks to [elbachir-one](https://github.com/elbachir-one/) for maintaining the package.
 
 ### Build from source (Cutting Edge)
 

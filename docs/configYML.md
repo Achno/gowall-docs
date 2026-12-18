@@ -9,14 +9,14 @@
 
    OutputFolder: "MyImages" # default is "Pictures/gowall". Sets the gowall directory to `~/MyImages`. The folder will be created if it does not exist
    
-   ColorCorrectionBackend : nn # Returns to the worse old color correction backend. See more info in the conversion section
+   # ColorCorrectionBackend: nn # Optional legacy backend. Defaults to palette mode unless you pass -m.
 
    EnvFilePath: "env/gowall/.env" # default is .gowall/.env , do not add /home/user. (its infered)
 
-  OnnxRuntimeFolderPath: "~/.mycustomfolder" # default is ~/.u2net See background removal section for more info
-  OnnxModelFolderPath: "~/.mycustomfolder" # default is ~/.u2net See background removal section for more info
+   OnnxRuntimeFolderPath: "~/.mycustomfolder" # default is ~/.u2net See background removal section for more info
+   OnnxModelFolderPath: "~/.mycustomfolder" # default is ~/.u2net See background removal section for more info
    
-  themes:
+   themes:
     - name: "CustomThemeName"
       colors:
         - "#F5E0DC"

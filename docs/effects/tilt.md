@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-# 3D Tilt effect (New)
+# 3D Tilt effect
 
 
 Gives your image that 3D tilt to one side effect. Also optionally specify the background color/gradient as well 

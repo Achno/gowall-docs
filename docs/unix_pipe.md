@@ -7,7 +7,14 @@ Do you want to combine gowall with other tools? Good, as of `v.0.2.1` and above 
 Let's get you familiar with how gowall reads from `stdin` and writes to `stdout` first.
 
 This feature is used in [Convert your icon's theme ](./conversions/convertIconTheme.md)  You can find more uses here.
-All of the commands can use `stdout` except for `gowall upscale` command and `gowall extract`
+Use `--rect` with [crop](./more_Image_processing/crop.md) or [inpaint](./more_Image_processing/inpaint.md) in a pipeline. Interactive selection uses the terminal.
+
+```bash
+gowall crop photo.png - --rect 0,0,800,600 | gowall convert - -t catppuccin
+gowall extract photo.png --json --output - > theme.json
+```
+
+[Export a JSON theme](./more_Image_processing/extractColorPalette.md#save-the-colors-as-a-theme-----json-new) from one image at a time. For [background removal](./more_Image_processing/removeBackground.md#setup), add `--yes` if gowall needs to download a missing runtime or model.
 
 ## Learn how gowall does stdin/stdout
 

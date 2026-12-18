@@ -138,7 +138,7 @@ Obviously you can set them in your `schema.yml` file as well.
         burst: 4
 ```
 
-You should check the rate limiting guide [here](./schema.md#rate-limitting) for more info and examples, this is merely an introduction.
+You should check the rate limiting guide [here](./schema.md#rate-limiting) for more info and examples, this is merely an introduction.
 
 ## Pre-Processing
 

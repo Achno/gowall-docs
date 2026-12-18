@@ -29,7 +29,7 @@ schemas:
 CLI flags will always override schema.yml options.
 :::
 
-## Rate Limitting 
+## Rate Limiting
 
 :::tip 
 It is recommended to change the rate limits, to increase performance/reduce time taken for OCR depending on the tier of the provider you are using (free,paid, etc...). 

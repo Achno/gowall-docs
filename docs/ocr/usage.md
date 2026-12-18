@@ -65,7 +65,7 @@ The `-l` flag used to specify the language of the OCR.
 :::
 
 - Here is the language list for `Tesseract` : [list](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html)
-- Here is the language list for `EasyOCR (used with Docling)` : [list](www.jaided.ai/easyocr/)
+- Here is the language list for `EasyOCR (used with Docling)` : [list](https://www.jaided.ai/easyocr/)
 
 ```bash
 # I assume that you have a schema already setup for tesseract named `tesseract`

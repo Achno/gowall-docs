@@ -7,6 +7,8 @@ sidebar_position: 11
   These are the shared flags used across most image-processing commands in
   `gowall`.
 
+For independent edits with `--dir` or `--batch`, gowall now limits concurrent images to the available CPU workers. In the [48-image benchmark](/blog/gowall-performance#batch-memory), peak memory fell from 3.6–3.8 GB to 1.8–1.9 GB.
+
 ### ➤ **--batch**
 
   Process multiple individual files in one command, the little brother of `--dir`.
@@ -80,6 +82,10 @@ Removing background...
 # with --yes you can automatically accept the `y/n` prompts, big plus for automation.
 ```
 
+
+:::info
+When you use stdin/stdout (`-`), gowall cannot ask you `y/n`. Add `--yes` to allow the download, or gowall stops with an error.
+:::
 
   ```bash
   gowall bg hollow-knight.jpg  --yes
